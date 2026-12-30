@@ -15,7 +15,7 @@
       <div class="banner-copy">
         <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
         <h1>Sổ hô <em>lô tô</em></h1>
-        <p>Chạm vào một số để xem bài hô tương ứng.</p>
+        <p>Quay số hoặc chọn số để xem lời hô.</p>
       </div>
       <div class="banner-art" aria-hidden="true">
         <span class="orbit orbit-outer"></span><span class="orbit orbit-inner"></span>
@@ -26,21 +26,41 @@
   </header>
 
   <main class="container layout">
-    <section class="board" aria-labelledby="board-title">
-      <div class="board-head">
-        <div>
-          <h2 id="board-title">Bảng số</h2>
-          <p>01–99</p>
+    <div class="controls">
+      <section class="wheel-card" aria-labelledby="wheel-title">
+        <h2 id="wheel-title">Vòng quay</h2>
+        <div class="wheel-stage">
+          <button class="wheel-button" id="spin-wheel" type="button" aria-label="Quay số" aria-describedby="wheel-count">
+            <canvas class="wheel-face" id="wheel-face" width="800" height="800" aria-hidden="true"></canvas>
+            <span class="wheel-hub" aria-hidden="true">
+              <span class="wheel-result" id="wheel-result" hidden></span>
+              <span class="wheel-action" id="wheel-action">Quay số</span>
+            </span>
+          </button>
+          <span class="wheel-pointer" aria-hidden="true"></span>
         </div>
-        <form id="lookup" class="lookup" novalidate>
-          <label class="sr-only" for="number-input">Nhập số từ 1 đến 99</label>
-          <input id="number-input" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" placeholder="Nhập số" aria-describedby="lookup-error">
-          <button type="submit" aria-label="Mở bài hô theo số đã nhập"><span aria-hidden="true">→</span></button>
-          <p id="lookup-error" class="lookup-error" role="alert" hidden>Nhập số từ 1 đến 99.</p>
-        </form>
-      </div>
-      <div class="number-grid" id="number-grid"></div>
-    </section>
+        <footer class="wheel-footer">
+          <p id="wheel-count">Đã quay 0/99</p>
+          <button type="button" id="reset-wheel" disabled>Ván mới</button>
+        </footer>
+      </section>
+
+      <section class="board" aria-labelledby="board-title">
+        <div class="board-head">
+          <div>
+            <h2 id="board-title">Bảng số</h2>
+            <p>01–99</p>
+          </div>
+          <form id="lookup" class="lookup" novalidate>
+            <label class="sr-only" for="number-input">Nhập số từ 1 đến 99</label>
+            <input id="number-input" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" placeholder="Nhập số" aria-describedby="lookup-error">
+            <button type="submit" aria-label="Mở bài hô theo số đã nhập"><span aria-hidden="true">→</span></button>
+            <p id="lookup-error" class="lookup-error" role="alert" hidden>Nhập số từ 1 đến 99.</p>
+          </form>
+        </div>
+        <div class="number-grid" id="number-grid"></div>
+      </section>
+    </div>
 
     <div class="preview" id="preview">
       <section class="reading" id="reading" aria-labelledby="reading-title">
