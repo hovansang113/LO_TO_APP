@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#291537">
+  <title>Sổ hô lô tô</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="songs.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="banner">
+    <div class="container banner-inner">
+      <div class="banner-copy">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <h1>Sổ hô <em>lô tô</em></h1>
+        <p>Chạm vào một số để xem bài hô tương ứng.</p>
+      </div>
+      <div class="banner-art" aria-hidden="true">
+        <span class="orbit orbit-outer"></span><span class="orbit orbit-inner"></span>
+        <span class="art-sparkle sparkle-one">✦</span><span class="art-sparkle sparkle-two">✧</span>
+        <span class="art-ball ball-small">9</span><span class="art-ball ball-large">99</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container layout">
+    <section class="board" aria-labelledby="board-title">
+      <div class="board-head">
+        <div>
+          <h2 id="board-title">Bảng số</h2>
+          <p>01–99</p>
+        </div>
+        <form id="lookup" class="lookup" novalidate>
+          <label class="sr-only" for="number-input">Nhập số từ 1 đến 99</label>
+          <input id="number-input" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" placeholder="Nhập số" aria-describedby="lookup-error">
+          <button type="submit" aria-label="Mở bài hô theo số đã nhập"><span aria-hidden="true">→</span></button>
+          <p id="lookup-error" class="lookup-error" role="alert" hidden>Nhập số từ 1 đến 99.</p>
+        </form>
+      </div>
+      <div class="number-grid" id="number-grid"></div>
+    </section>
+
+    <div class="preview" id="preview">
+      <section class="reading" id="reading" aria-labelledby="reading-title">
+        <header class="reading-head">
+          <div class="selected-ball" id="selected-ball" aria-hidden="true">01</div>
+          <div class="reading-heading">
+            <h2 id="reading-title" tabindex="-1">Bài hô số 01</h2>
+            <p id="song-count"></p>
+          </div>
+          <button class="close button-icon" type="button" id="close-reading" aria-label="Đóng bài hô">×</button>
+        </header>
+        <div class="reading-body" id="song-list" tabindex="0" aria-label="Nội dung bài hô"></div>
+        <footer class="reading-nav" aria-label="Chuyển số">
+          <button type="button" id="previous"><span aria-hidden="true">←</span><span id="previous-label">Số trước</span></button>
+          <button type="button" id="next"><span id="next-label">Số tiếp</span><span aria-hidden="true">→</span></button>
+        </footer>
+      </section>
+    </div>
+    <dialog id="mobile-reading" aria-labelledby="reading-title"></dialog>
+    <p id="selection-status" class="sr-only" aria-live="polite"></p>
+  </main>
+</body>
+</html>
